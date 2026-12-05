@@ -38,15 +38,15 @@ python attr.py --data-dir /path/to/era5 --output-dir results
 Once `indices.csv` has been generated, the regression, tables and five non-map figures can be reproduced without the gridded ERA5 data. The map (`patterns.png`) requires the original fields. Publish the full-precision `indices.csv` from the verified run alongside the code to make the analysis easy to reproduce.
 
 ```bash
-python attr.py --indices results/indices.csv --output-dir results_from_indices
+python attr.py --indices indices.csv --output-dir results_from_indices
 ```
 
 Reduced models (separate output directories avoid overwriting the full model):
 
 ```bash
-python attr.py --indices results/indices.csv --exclude ENSO IOD --output-dir results_extratropical
-python attr.py --indices results/indices.csv --exclude ENSO --output-dir results_without_enso
-python attr.py --indices results/indices.csv --exclude SPV --output-dir results_without_spv
+python attr.py --indices indices.csv --exclude ENSO IOD --output-dir results_extratropical
+python attr.py --indices indices.csv --exclude ENSO --output-dir results_without_enso
+python attr.py --indices indices.csv --exclude SPV --output-dir results_without_spv
 ```
 
 By default, each permutation test uses 100,000 permutations and random seed 42, preserving the order of the original two sets of tests. For a quick smoke test only, add `--n-perm 1000`; use the default for published results. Use `--no-figures` for numerical outputs only.
