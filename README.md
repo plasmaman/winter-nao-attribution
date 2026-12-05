@@ -32,21 +32,21 @@ Files may contain multiple years and be split across multiple files, but must co
 Run from this directory, with the path to your ERA5 files:
 
 ```bash
-python attr3_clean.py --data-dir /path/to/era5 --output-dir results
+python attr.py --data-dir /path/to/era5 --output-dir results
 ```
 
 Once `indices.csv` has been generated, the regression, tables and five non-map figures can be reproduced without the gridded ERA5 data. The map (`patterns.png`) requires the original fields. Publish the full-precision `indices.csv` from the verified run alongside the code to make the analysis easy to reproduce.
 
 ```bash
-python attr3_clean.py --indices results/indices.csv --output-dir results_from_indices
+python attr.py --indices results/indices.csv --output-dir results_from_indices
 ```
 
 Reduced models (separate output directories avoid overwriting the full model):
 
 ```bash
-python attr3_clean.py --indices results/indices.csv --exclude ENSO IOD --output-dir results_extratropical
-python attr3_clean.py --indices results/indices.csv --exclude ENSO --output-dir results_without_enso
-python attr3_clean.py --indices results/indices.csv --exclude SPV --output-dir results_without_spv
+python attr.py --indices results/indices.csv --exclude ENSO IOD --output-dir results_extratropical
+python attr.py --indices results/indices.csv --exclude ENSO --output-dir results_without_enso
+python attr.py --indices results/indices.csv --exclude SPV --output-dir results_without_spv
 ```
 
 By default, each permutation test uses 100,000 permutations and random seed 42, preserving the order of the original two sets of tests. For a quick smoke test only, add `--n-perm 1000`; use the default for published results. Use `--no-figures` for numerical outputs only.
@@ -63,6 +63,6 @@ By default, each permutation test uses 100,000 permutations and random seed 42, 
 
 ## Code organization and changes from the research script
 
-`attr3_clean.py` contains data loading, index construction, statistical analysis and the command-line entry point. `figures.py` contains the plotting functions. The `analyze_attribution_2` function remains the analysis entry point, but now accepts the indices as a DataFrame and returns results as a dictionary. The original unit-weight regression is expressed directly as ordinary least squares. The full-period reconstruction excludes the near-zero intercept, and the subperiod fits include an intercept. Each ΔR² is checked against the analytical decomposition.
+`attr.py` contains data loading, index construction, statistical analysis and the command-line entry point. `figures.py` contains the plotting functions. The `analyze_attribution_2` function remains the analysis entry point, but now accepts the indices as a DataFrame and returns results as a dictionary. The original unit-weight regression is expressed directly as ordinary least squares. The full-period reconstruction excludes the near-zero intercept, and the subperiod fits include an intercept. Each ΔR² is checked against the analytical decomposition.
 
 The fixed spatial mask for the BKS SIC average includes only points with positive time-mean SIC. The NASG averages use a per-winter NaN mask. 
