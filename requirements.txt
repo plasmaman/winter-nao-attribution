@@ -1,0 +1,10 @@
+numpy
+scipy
+pandas
+xarray
+netCDF4
+eofs
+scikit-learn
+matplotlib
+cartopy
+cmcrameri
