@@ -158,9 +158,7 @@ def plot_coherence(nao_fixed, quadrants, output_dir):
     for i, c_label in enumerate(['High C', 'Low C']):
         for j, m_label in enumerate(['Low M', 'High M']):
             xpos = xmin + 0.05 if j == 0 else xmax - 0.05
-            ypos = (C_med + ymax) / 2 if i == 0 else (ymin + C_med) / 2
-            if i > 0:
-                ypos = 0
+            ypos = (C_med + ymax) / 2 if i == 0 else (ymin + C_med) * 0.37
 
             def fmt_p(p):
                 return '$p<0.001$' if p < 0.001 else f'$p={p:.3f}$'
